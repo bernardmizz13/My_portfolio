@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bernard Mizzi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;1,300;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #faf8f5;
+  --text: #1c1917;
+  --muted: #78716c;
+  --faint: #e7e5e4;
+  --accent: #2563eb;
+  --accent-light: #eff6ff;
+  --ff-serif: 'Fraunces', Georgia, serif;
+  --ff-sans: 'DM Sans', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--ff-sans);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+aside {
+  padding: 3.5rem 2.5rem;
+  border-right: 1px solid var(--faint);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  overflow-y: auto;
+}
+
+.name {
+  font-family: var(--ff-serif);
+  font-weight: 600;
+  font-size: 1.9rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.name em { font-style: italic; font-weight: 300; color: var(--accent); }
+
+.tagline { font-size: 0.8rem; color: var(--muted); line-height: 1.6; margin-top: 0.6rem; }
+
+.status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 1rem;
+}
+.dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px rgba(34,197,94,0.2);
+}
+
+.side-nav { list-style: none; display: flex; flex-direction: column; gap: 0.15rem; }
+.side-nav a {
+  display: block;
+  text-decoration: none;
+  font-size: 0.82rem;
+  color: var(--muted);
+  padding: 0.35rem 0 0.35rem 0.75rem;
+  border-left: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+.side-nav a:hover { color: var(--text); border-color: var(--accent); }
+
+.side-links { display: flex; flex-direction: column; gap: 0.5rem; margin-top: auto; }
+.side-link {
+  display: flex; align-items: center; justify-content: space-between;
+  text-decoration: none; color: var(--text);
+  font-size: 0.8rem; padding: 0.6rem 0.75rem;
+  border: 1px solid var(--faint); border-radius: 6px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.side-link:hover { border-color: var(--accent); background: var(--accent-light); }
+.side-link-label { color: var(--muted); font-size: 0.7rem; margin-bottom: 0.1rem; }
+.side-link-arrow { color: var(--muted); font-size: 0.9rem; }
+
+/* MAIN */
+main { padding: 4rem 4rem 6rem; max-width: 780px; }
+
+.hero { margin-bottom: 5rem; }
+.hero-intro {
+  font-family: var(--ff-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.45rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+.hero-intro strong { color: var(--text); font-style: normal; font-weight: 600; }
+
+/* SECTION */
+.sec { margin-bottom: 4.5rem; }
+.sec-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.75rem;
+}
+
+/* SKILLS */
+.skill-group { margin-bottom: 1.1rem; display: flex; gap: 1rem; align-items: baseline; }
+.skill-area { font-size: 0.75rem; color: var(--muted); min-width: 150px; flex-shrink: 0; }
+.skill-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chip {
+  font-size: 0.75rem; padding: 0.25rem 0.65rem; border-radius: 4px;
+  background: var(--faint); color: var(--text); font-weight: 400;
+}
+.chip.hi { background: var(--accent-light); color: #1e40af; font-weight: 500; }
+
+/* EXPERIENCE */
+.exp-item { padding: 1.75rem 0; border-bottom: 1px solid var(--faint); }
+.exp-item:first-child { border-top: 1px solid var(--faint); }
+.exp-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.3rem; }
+.exp-role { font-family: var(--ff-serif); font-weight: 600; font-size: 1.05rem; line-height: 1.3; }
+.exp-badge {
+  font-size: 0.68rem; padding: 0.2rem 0.55rem; border-radius: 4px;
+  white-space: nowrap; flex-shrink: 0; margin-top: 3px;
+}
+.badge-blue  { background: var(--accent-light); color: #1e40af; }
+.badge-slate { background: #f1f5f9; color: #475569; }
+.badge-teal  { background: #f0fdfa; color: #0f766e; }
+.badge-stone { background: #f5f5f4; color: #57534e; }
+.exp-co { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.75rem; }
+.exp-body { font-size: 0.875rem; color: var(--muted); font-weight: 300; line-height: 1.75; }
+.exp-bullets { list-style: none; margin-top: 0.6rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.exp-bullets li {
+  font-size: 0.875rem; color: var(--muted); font-weight: 300;
+  padding-left: 1rem; position: relative; line-height: 1.6;
+}
+.exp-bullets li::before { content: '·'; position: absolute; left: 0; color: var(--accent); font-size: 1rem; top: -1px; }
+
+/* PROJECTS */
+.project-item { padding: 1.75rem 0; border-bottom: 1px solid var(--faint); }
+.project-item:first-child { border-top: 1px solid var(--faint); }
+.project-name { font-family: var(--ff-serif); font-weight: 600; font-size: 1rem; margin-bottom: 0.3rem; }
+.project-link { font-size: 0.78rem; color: var(--accent); text-decoration: none; }
+.project-link:hover { text-decoration: underline; }
+.project-desc { font-size: 0.875rem; color: var(--muted); font-weight: 300; line-height: 1.75; margin-top: 0.5rem; }
+
+/* EDUCATION */
+.edu-item {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem;
+  padding: 1.4rem 0; border-bottom: 1px solid var(--faint);
+}
+.edu-item:first-child { border-top: 1px solid var(--faint); }
+.edu-deg { font-family: var(--ff-serif); font-weight: 600; font-size: 1rem; }
+.edu-sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+.edu-note { font-size: 0.78rem; color: var(--muted); font-weight: 300; margin-top: 0.4rem; max-width: 400px; }
+.edu-right { font-size: 0.75rem; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+
+/* CERTS */
+.cert-item { padding: 1rem 0; border-bottom: 1px solid var(--faint); }
+.cert-item:first-child { border-top: 1px solid var(--faint); }
+.cert-name { font-size: 0.9rem; font-weight: 500; }
+.cert-sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
+
+/* RESPONSIVE */
+@media (max-width: 720px) {
+  .page { grid-template-columns: 1fr; }
+  aside { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--faint); padding: 2rem 1.5rem; }
+  .side-nav { display: none; }
+  main { padding: 2.5rem 1.5rem 5rem; }
+  .skill-group { flex-direction: column; gap: 0.35rem; }
+  .edu-item { flex-direction: column; gap: 0.25rem; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <aside>
+    <div>
+      <div class="name">Bernard<br><em>Mizzi</em></div>
+      <div class="tagline">Software Developer · Malta<br>BSc CS · MSc AI</div>
+      <div class="status-dot"><span class="dot"></span> Open to freelance work</div>
+    </div>
+
+    <ul class="side-nav">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+    </ul>
+
+    <div class="side-links">
+      <a href="https://github.com/bernardmizzi13" target="_blank" class="side-link">
+        <div>
+          <div class="side-link-label">GitHub</div>
+          <div class="side-link-val">bernardmizzi13</div>
+        </div>
+        <span class="side-link-arrow">↗</span>
+      </a>
+      <a href="https://www.linkedin.com/in/bernard-mizzi-932317164/" target="_blank" class="side-link">
+        <div>
+          <div class="side-link-label">LinkedIn</div>
+          <div class="side-link-val">Bernard Mizzi</div>
+        </div>
+        <span class="side-link-arrow">↗</span>
+      </a>
+    </div>
+  </aside>
+
+  <main>
+
+    <!-- ABOUT -->
+    <div class="hero" id="about">
+      <p class="hero-intro">
+        Computer scientist with a <strong>BSc in Computer Science</strong> and an
+        <strong>MSc in Artificial Intelligence</strong> from the University of Malta.
+        I build backend systems, work with data, and am open to
+        <strong>freelance software projects</strong>.
+      </p>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="sec" id="skills">
+      <div class="sec-label">Skills</div>
+
+      <div class="skill-group">
+        <span class="skill-area">Languages</span>
+        <div class="skill-chips">
+          <span class="chip hi">Python</span>
+          <span class="chip hi">Java</span>
+          <span class="chip hi">JavaScript</span>
+          <span class="chip">R</span>
+          <span class="chip">Scala</span>
+          <span class="chip">C / C++</span>
+          <span class="chip">Matlab</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <span class="skill-area">AI &amp; Data</span>
+        <div class="skill-chips">
+          <span class="chip hi">Machine Learning</span>
+          <span class="chip hi">Data Analysis</span>
+          <span class="chip hi">Data Visualisation</span>
+          <span class="chip">Deep Learning</span>
+          <span class="chip">NLP</span>
+          <span class="chip">Credit Risk Modelling</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <span class="skill-area">Backend &amp; APIs</span>
+        <div class="skill-chips">
+          <span class="chip hi">Node.js</span>
+          <span class="chip hi">Express.js</span>
+          <span class="chip">JWT Auth</span>
+          <span class="chip">REST APIs</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <span class="skill-area">Data &amp; Queues</span>
+        <div class="skill-chips">
+          <span class="chip hi">SQL / MySQL</span>
+          <span class="chip hi">Redis</span>
+          <span class="chip">BullMQ</span>
+          <span class="chip">SAP Data Services</span>
+          <span class="chip">Neo4J</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <span class="skill-area">Web Development</span>
+        <div class="skill-chips">
+          <span class="chip hi">Vue.js</span>
+          <span class="chip hi">Responsive Web Design</span>
+          <span class="chip">HTML / CSS</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">Adobe Dreamweaver</span>
+          <span class="chip">Site Management</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <span class="skill-area">DevOps &amp; Tools</span>
+        <div class="skill-chips">
+          <span class="chip">Linux</span>
+          <span class="chip">PM2</span>
+          <span class="chip">Git</span>
+          <span class="chip">Selenium WebDriver</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <span class="skill-area">Other</span>
+        <div class="skill-chips">
+          <span class="chip">Graph Theory</span>
+          <span class="chip">Discrete Mathematics</span>
+          <span class="chip">Cards &amp; 3DS2</span>
+          <span class="chip">Functional Programming</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPERIENCE -->
+    <div class="sec" id="experience">
+      <div class="sec-label">Experience</div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-role">Stevedore</div>
+          <span class="exp-badge badge-stone">Full-time · Jan 2022 – Present</span>
+        </div>
+        <div class="exp-co">Port Worker Scheme · Transport Malta</div>
+        <p class="exp-body">Working in a safety-critical, heavily regulated port environment where accuracy and strict procedure adherence are non-negotiable. This role has sharpened my ability to operate reliably under pressure, coordinate closely with teams, and take personal responsibility in high-stakes situations.</p>
+        <ul class="exp-bullets">
+          <li>Operating in a safety-critical environment with zero tolerance for error.</li>
+          <li>Following precise procedures and timelines under physical and time pressure.</li>
+          <li>Strong teamwork and communication across shifts and operational teams.</li>
+          <li>Developed a disciplined, reliability-first mindset transferable to any project environment.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-role">Full-stack Developer &amp; Administrative Officer</div>
+          <span class="exp-badge badge-teal">Self-employed · Oct 2025 – Present</span>
+        </div>
+        <div class="exp-co">Self-employed · for Computational Thinking Malta</div>
+        <p class="exp-body">Ongoing engagement covering both full-stack development and the administrative operations of the organisation.</p>
+        <ul class="exp-bullets">
+          <li>Scalable PDF generation service built on Node.js, Redis, and BullMQ with parallel job execution.</li>
+          <li>Java Selenium WebDriver automation with dynamic per-job Firefox profiles for safe parallel execution.</li>
+          <li>Secure Express.js backend with JWT authentication and MySQL integrations.</li>
+          <li>Improved SQL queries, optimised schema usage, and resolved backend logic issues.</li>
+          <li>Vue.js frontend enhancements: QR code generation and in-browser PDF rendering.</li>
+          <li>Full Linux server deployment via PM2, Redis, and headless Firefox.</li>
+          <li>Fault-tolerant job tracking system with real-time status polling.</li>
+          <li>Drafting and sending communications to sponsors and external stakeholders.</li>
+          <li>Organising operations, documentation, and internal workflows.</li>
+          <li>Database management and ensuring correct, compliant data handling.</li>
+          <li>User access management, troubleshooting, and operational support.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-role">Discrete Mathematics Tutor</div>
+          <span class="exp-badge badge-slate">Self-employed · On request</span>
+        </div>
+        <div class="exp-co">Self-employed · University of Malta students · 2022, 2025</div>
+        <p class="exp-body">Tutored university students in Mathematics of Discrete Structures across multiple exam sessions, including one-to-one support for a student with learning difficulties. Currently assigned another student with learning difficulties for June 2026. Topics: propositional logic, predicate logic, combinatorics, set theory, and proof techniques.</p>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-role">Software Developer</div>
+          <span class="exp-badge badge-slate">Full-time · Jun 2018 – Dec 2021</span>
+        </div>
+        <div class="exp-co">Bank of Valletta (BOV) · Business Application Delivery</div>
+        <ul class="exp-bullets">
+          <li>Worked on cards-related projects including BOV's implementation of 3DS2 (3D Secure 2).</li>
+          <li>Day-to-day cards support and in-house system development.</li>
+          <li>System testing, user acceptance testing, and issue resolution in a regulated banking environment.</li>
+          <li>Earlier roles (2016–2018): summer and part-time IT work across Profits and T24 teams, including T24 R17 upgrade verification and automated test script execution.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="sec" id="projects">
+      <div class="sec-label">Projects</div>
+
+      <div class="project-item">
+        <div class="project-name">P2P Loan Repayment Prediction with Imbalanced Data</div>
+        <div class="project-desc">MSc AI dissertation graded 81 (A). Extensive data analysis and visualisation using Python to build and evaluate machine learning models for predicting loan repayment outcomes in imbalanced datasets. Explored techniques to handle concept drift in online P2P lending data.</div>
+      </div>
+
+      <div class="project-item">
+        <div class="project-name">Jonitor.js — Runtime Verification Tool for JavaScript</div>
+        <a href="https://github.com/bernardmizzi13/jonitor.js" target="_blank" class="project-link">github.com/bernardmizzi13/jonitor.js</a>
+        <div class="project-desc">BSc final year project graded 85 (A). A runtime verification tool that monitors JavaScript web application behaviour during execution, identifying errors and violations of expected rules.</div>
+      </div>
+
+      <div class="project-item">
+        <div class="project-name">tajjebubnin.com — Family Business Website</div>
+        <a href="https://tajjebubnin.com/" target="_blank" class="project-link">tajjebubnin.com</a>
+        <div class="project-desc">Designed and developed a responsive website for a family business using Adobe Dreamweaver.</div>
+      </div>
+
+      <div class="project-item">
+        <div class="project-name">Port Operations Data Analysis</div>
+        <div class="project-desc">Developed Python scripts to collect and analyse operational data on vessels docking in Malta. The dataset covered cargo types discharged at port — including steel, timber, and cement — along with the number of workers required on the ship and on the dock per job, and how frequently each vessel had docked in Malta. Used data visualisation to support internal planning, workload tracking, and operational decision-making.</div>
+      </div>
+
+    </div>
+
+    <!-- EDUCATION -->
+    <div class="sec" id="education">
+      <div class="sec-label">Education</div>
+
+      <div class="edu-item">
+        <div>
+          <div class="edu-deg">MSc Artificial Intelligence</div>
+          <div class="edu-sub">University of Malta</div>
+          <div class="edu-note">Focus on machine learning, data analysis, NLP, algorithmic trading, and data visualisation.</div>
+        </div>
+        <div class="edu-right">2019 – 2022</div>
+      </div>
+
+      <div class="edu-item">
+        <div>
+          <div class="edu-deg">BSc (Hons) Computing Science</div>
+          <div class="edu-sub">University of Malta</div>
+          <div class="edu-note">Programming, data structures, algorithms, compilers, discrete mathematics, software engineering.</div>
+        </div>
+        <div class="edu-right">2015 – 2018</div>
+      </div>
+
+    </div>
+
+    <!-- CERTIFICATIONS -->
+    <div class="sec" id="certifications">
+      <div class="sec-label">Certifications</div>
+      <div class="cert-item">
+        <div class="cert-name">Adobe Certified Professional — Web Authoring Using Adobe Dreamweaver</div>
+        <div class="cert-sub">ICE Malta · Issued May 2024 · Expires May 2027</div>
+      </div>
+    </div>
+
+  </main>
+</div>
+</body>
+</html>
